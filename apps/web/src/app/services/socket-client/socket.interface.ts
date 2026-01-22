@@ -1,5 +1,5 @@
 import { Card, Player, UnoGame, Waiting } from 'game-logic';
-import { COLORS, opponent } from 'interfaces';
+import { COLORS, opponent } from 'types';
 
 export interface ILOBBY_UPDATE {
   lobby: Waiting[];

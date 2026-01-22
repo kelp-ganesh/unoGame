@@ -116,17 +116,18 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
   //socket auth logic
   async handleConnection(client: IAuthenticatedSocket) {
     try {
-      const token = client.handshake.auth?.token;
-      const payload = this.jwt.verify(token);
+      const token: string = client.handshake.auth?.token as string;
+      const payload: JWT_PAYLOAD = this.jwt.verify(token);
       client.user = payload;
-      const playerInfo = await this.playerModel.findOne({
+      const playerInfo: PlayerModel | null = await this.playerModel.findOne({
         where: { email: client.user.email },
       });
+
       const player: Player = new Player(
         client.user.userId,
-        playerInfo!.dataValues.name,
+        playerInfo!.dataValues.name as string,
         client.id,
-        playerInfo!.dataValues.avatarId,
+        playerInfo!.dataValues.avatarId as string,
       );
       this.activeUsers.push(player);
       client.emit('lobby_update', { lobby: this.Lobby, player: player });
@@ -226,7 +227,7 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
         game.submitToDiscarded(data.card, player);
         const gameState: IGAME_STATE[] = this.getGameState(client.id);
 
-        const sockets = this.sendToGame(game!.id, this.Games);
+        const sockets = this.sendToGame(game.id, this.Games);
 
         sockets.forEach((value, index) => {
           this.server.to(value).emit('GAME_STATE', { state: gameState[index] });
@@ -249,7 +250,7 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
         game.getFromDrawPile(player);
         const gameState: IGAME_STATE[] = this.getGameState(client.id);
 
-        const sockets = this.sendToGame(game!.id, this.Games);
+        const sockets = this.sendToGame(game.id, this.Games);
 
         sockets.forEach((value, index) => {
           this.server.to(value).emit('GAME_STATE', { state: gameState[index] });
@@ -303,7 +304,6 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
 
         sockets.forEach((value, index) => {
           this.server.to(value).emit('GAME_STATE', { state: gameState[index] });
-          //console.log("getting to player "+index+" "+gameState[index].direction,gameState[index].isMyturn,gameState[index].activeContext,gameState[index].topCard,gameState[index].myCards)
         });
       }
     }
@@ -324,7 +324,6 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
 
         sockets.forEach((value, index) => {
           this.server.to(value).emit('GAME_STATE', { state: gameState[index] });
-          //console.log("getting to player "+index+" "+gameState[index].direction,gameState[index].isMyturn,gameState[index].activeContext,gameState[index].topCard,gameState[index].myCards)
         });
       }
     }

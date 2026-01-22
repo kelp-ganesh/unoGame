@@ -2,11 +2,10 @@ import { inject, Inject, Injectable } from '@angular/core';
 import { Socket } from 'ngx-socket-io';
 import { Observable } from 'rxjs';
 import { DOCUMENT } from '@angular/common';
-import { Router, RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 import { IGAME_RESULT, ILOBBY_UPDATE, IROUTE_GAMEPAGE } from './socket.interface';
 import { IGAME_STATE } from 'interfaces';
 import { Card } from 'game-logic';
- 
 
 @Injectable({
   providedIn: 'root',
@@ -51,15 +50,6 @@ export class GameSocket {
     this.socket.emit('LOBBY_INIT', {});
   }
 
-  // std events
-  // emit(event: string, data?: any): void {
-  //   this.socket.emit(event, data);
-  // }
-
-  // on(event: string): Observable<any> {
-  //   return this.socket.fromEvent(event);
-  // }
-
   onLobbyUpdate(lobby_update: string): Observable<ILOBBY_UPDATE> {
     return this.socket.fromEvent<ILOBBY_UPDATE>(lobby_update);
   }
@@ -71,8 +61,8 @@ export class GameSocket {
     return this.socket.fromEvent<IGAME_RESULT>(GAME_RESULT);
   }
 
-  onGameState(GAME_STATE: string): Observable<{state:IGAME_STATE}> {
-    return this.socket.fromEvent<{state:IGAME_STATE}>(GAME_STATE);
+  onGameState(GAME_STATE: string): Observable<{ state: IGAME_STATE }> {
+    return this.socket.fromEvent<{ state: IGAME_STATE }>(GAME_STATE);
   }
 
   joinRoom(room_Id: string) {
@@ -92,7 +82,7 @@ export class GameSocket {
   }
 
   submitCard(card: Card) {
-    this.socket.emit('submitToDiscardedPile', {card:card});
+    this.socket.emit('submitToDiscardedPile', { card: card });
   }
 
   drawCard() {

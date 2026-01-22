@@ -1,7 +1,8 @@
-import type { COLORS, VALUE } from "interfaces";
+import type { COLORS, VALUE } from "types";
 import { Card } from "./card.js";
+import type { DeckType } from "types";
 
-class Deck {
+class Deck implements DeckType {
   cards: Card[] = [];
   colors : COLORS[]=['RED', 'GREEN' , 'BLUE' , 'YELLOW' , 'WILD']
 

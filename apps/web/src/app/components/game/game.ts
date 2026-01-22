@@ -1,10 +1,10 @@
-import { Component, ElementRef, signal, ViewChild } from '@angular/core';
+import { Component, ElementRef, signal, ViewChild, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { GameSocket } from '../../services/socket-client/game-socket';
 import { Subscription } from 'rxjs';
-import type { COLORS, opponent } from 'interfaces';
-import { CardCompnent } from '../card/card';
-import { Leaderboard } from '../leaderboard/leaderboard';
+import type { COLORS, opponent } from 'types';
+import { CardComponent } from '../card/card';
+import { LeaderboardComponent } from '../leaderboard/leaderboard';
 import { UnoGame } from 'game-logic';
 import type { Card } from 'game-logic';
 import { trigger, transition, style, animate } from '@angular/animations';
@@ -13,7 +13,7 @@ import { Spinner } from '../spinner/spinner';
 @Component({
   selector: 'app-game-room',
   standalone: true,
-  imports: [CommonModule, CardCompnent, Leaderboard, Spinner],
+  imports: [CommonModule, CardComponent, LeaderboardComponent, Spinner],
   templateUrl: './game.html',
   styleUrls: ['./game.scss'],
   animations: [
@@ -44,7 +44,7 @@ import { Spinner } from '../spinner/spinner';
     ]),
   ],
 })
-export class GameRoomComponent {
+export class GameRoomComponent implements OnInit {
   private gameStateSub!: Subscription;
   private gameResultSub!: Subscription;
   direction = signal<'CW' | 'CCW'>('CCW');
@@ -103,7 +103,7 @@ export class GameRoomComponent {
           this.socketService.gameEnds();
         }
       },
-      error: (err) => {
+      error: () => {
         console.log('error while updating game state');
       },
     });
@@ -113,7 +113,7 @@ export class GameRoomComponent {
         this.gameResult.set(data.state);
         this.playerId.set(data.playerId);
       },
-      error: (err) => {
+      error: () => {
         console.log('error while updating game result state');
       },
     });

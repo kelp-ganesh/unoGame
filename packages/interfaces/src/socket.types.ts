@@ -1,5 +1,5 @@
  
-import type constTypes = require("./const.types")
+import type {COLORS} from '@repo/types';
 
 export type IJOIN_ROOM ={
     
@@ -16,7 +16,7 @@ export type  ISTART_GAME={
 }
 
 export type ICHANGE_CONTEXT_COLOR={
-    color:constTypes.COLORS,
+    color:COLORS,
 }
  
 
@@ -33,7 +33,7 @@ export type IGAME_STATE={
     playerName:string,
     direction:boolean,
     isMyturn:boolean,
-    activeContext:constTypes.COLORS,
+    activeContext:COLORS,
     topCard:any,
     myCards:any,
     allowchangeContextPlayerIndex:boolean,
@@ -43,6 +43,21 @@ export type IGAME_STATE={
     avatarId:string,
     isEnd:boolean
 }
+
+// export type IGAME_RESULT=
+// {
+//     score: number;
+//     isWinner: boolean;
+//     Userid: string;
+//     Username: string;
+//     socketId: string;
+//     Hand: Card[];
+//     isUnoSaid: boolean;
+//     isReady: boolean;
+//     index: number;
+//     gameId: string;
+//     avatarId: string;
+// }
 
 
  

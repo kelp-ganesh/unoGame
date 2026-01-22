@@ -1,9 +1,10 @@
-import type { COLORS } from "interfaces";
+import type { COLORS } from "types";
 import { Card } from "./card.js";
 import { Deck } from "./deck.js";
 import { Player } from "./player.js";
+import type { UnoGameType } from "types";
 
-export class UnoGame {
+export class UnoGame implements UnoGameType{
   name:string
   id:string;
   players: Player[] = [];

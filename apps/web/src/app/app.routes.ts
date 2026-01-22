@@ -6,25 +6,24 @@ import { GameRoomComponent } from './components/game/game';
 import { LobbyComponent } from './components/lobby/lobby';
 
 export const routes: Routes = [
-    {
-        path: '',
-        component:LandingComponent
-    },
-    {
-        path:'signup',
-        component:SignupComponent
-    },
-    {
-        path:'signin',
-        component:SigninComponent
-    },
-    {
-        path:"game",
-        component:GameRoomComponent
-    },
-    {
-        path:'lobby',
-        component:LobbyComponent
-    },
-
+  {
+    path: '',
+    component: LandingComponent,
+  },
+  {
+    path: 'signup',
+    component: SignupComponent,
+  },
+  {
+    path: 'signin',
+    component: SigninComponent,
+  },
+  {
+    path: 'game',
+    component: GameRoomComponent,
+  },
+  {
+    path: 'lobby',
+    component: LobbyComponent,
+  },
 ];

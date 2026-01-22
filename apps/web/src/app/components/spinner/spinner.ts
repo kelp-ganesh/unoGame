@@ -4,8 +4,5 @@ import { Component } from '@angular/core';
   selector: 'app-spinner',
   imports: [],
   templateUrl: './spinner.html',
- 
 })
-export class Spinner {
-
-}
+export class Spinner {}

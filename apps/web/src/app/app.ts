@@ -1,21 +1,19 @@
-import { Component, HostListener, signal } from '@angular/core';
+import { Component, signal, OnInit } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { GameRoomComponent } from "./components/game/game";
-import { PrimeNG } from 'primeng/config'; 
+
+import { PrimeNG } from 'primeng/config';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet,],
+  imports: [RouterOutlet],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrl: './app.css',
 })
-export class App {
+export class App implements OnInit {
   protected readonly title = signal('web');
   constructor(private primeng: PrimeNG) {}
 
-    ngOnInit() {
-        this.primeng.ripple.set(true);
-    }
-
-  
+  ngOnInit() {
+    this.primeng.ripple.set(true);
+  }
 }

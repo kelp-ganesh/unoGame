@@ -119,11 +119,7 @@
             "
           >
             {{
-              room.players >= room.maxPlayers
-                ? 'Room Full'
-                : joinedLobby()
-                  ? 'Joined'
-                  : 'Join Game'
+              room.players >= room.maxPlayers ? 'Room Full' : joinedLobby() ? 'Joined' : 'Join Game'
             }}
           </button>
         </div>

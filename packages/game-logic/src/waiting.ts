@@ -1,7 +1,8 @@
+import type { WaitingType } from "types";
 import { UnoGame } from "./game.js";
 import type { Player } from "./player.js";
 
-export class Waiting
+export class Waiting implements WaitingType
 {
 
 

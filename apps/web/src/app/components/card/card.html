@@ -1,4 +1,4 @@
-@if ((card.value)) {
+@if (isNumber(card.value)) {
   <div class="absolute inset-0 flex items-center justify-center">
     <span class="text-8xl font-black italic opacity-90 drop-shadow-md text-shadow">{{
       card.value
@@ -18,7 +18,7 @@
   </div>
 }
 
-@if (card.value == 'reverse') {
+@if (card.value === 'reverse') {
   <div class="absolute inset-0 flex items-center justify-center">
     <span class="text-xl font-black italic opacity-90 drop-shadow-md text-shadow">{{
       card.value

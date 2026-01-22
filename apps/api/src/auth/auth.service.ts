@@ -42,7 +42,7 @@ export class AuthService {
 
     const isPasswordValid = await bcrypt.compare(
       loginDto.password,
-      player.password,
+      player.password as string,
     );
     if (!isPasswordValid) {
       //console.log("invalid password for player:",player.email);

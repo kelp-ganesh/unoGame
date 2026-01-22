@@ -23,7 +23,7 @@
       </div>
 
       <div class="p-6 flex flex-col gap-3">
-        @for (player of leaderboardData(); track player.id; let i = $index) {
+        @for (player of leaderboardData(); track player.Userid; let i = $index) {
           <div
             class="flex items-center justify-between p-4 rounded-xl transition-transform hover:scale-110"
             [ngClass]="{

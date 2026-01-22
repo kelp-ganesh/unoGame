@@ -1,6 +1,7 @@
+import type { PlayerType } from "types"
 import { Card } from "./card.js"
 
-export class Player
+export class Player implements PlayerType
 {
     Userid:string
     Username:string

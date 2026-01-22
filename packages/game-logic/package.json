@@ -15,6 +15,7 @@
   "type": "module",
   "dependencies": {
     "typescript": "^5.9.3",
-    "interfaces":"workspace:*"
+    "interfaces":"workspace:*",
+    "@repo/types":"workspace:*"
   }
 }

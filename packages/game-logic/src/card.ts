@@ -1,6 +1,8 @@
-import type { COLORS, VALUE } from 'interfaces';
+import type { COLORS, VALUE } from 'types';
+import type { CardType } from 'types';
+ 
 
-export class Card {
+export class Card implements CardType {
   id: string;
   color: COLORS;
   value: VALUE;
@@ -14,3 +16,4 @@ export class Card {
     
   }
 }
+
