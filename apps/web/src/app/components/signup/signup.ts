@@ -7,6 +7,8 @@ import { FormsModule, ReactiveFormsModule, FormGroup, FormControl, Validators } 
 import { RouterLink } from '@angular/router';
 import { HttpService } from '../../services/httpclient/http-client';
 import { Router } from '@angular/router';
+import { SIGNUP_RESPONSE_TYPE} from 'interfaces';
+
 @Component({
   selector: 'app-signup',
   standalone: true,
@@ -40,16 +42,21 @@ export class SignupComponent {
       //console.log('Registering User:', payload);
       
       this.authService.onSignup({name:payload.username!,email:payload.email!,password:payload.password!,avatarId:this.selectedAvatarSeed().toString()}).subscribe({
-        next:(res)=>{
-          
-        this.messageService.add({ severity: 'success', summary: 'Success', detail: 'Signup Successful' });
+        next:(res:SIGNUP_RESPONSE_TYPE)=>{
+        if(res.status)
+       { this.messageService.add({ severity: 'success', summary: 'Success', detail: 'Signup Successful' });
         setTimeout(() => {
            this.routerLink.navigate(['/signin']);
           }, 1500);
+        }
+        else
+        {
+           this.messageService.add({ severity: 'error', summary: 'Error', detail: res.desc });
+        }
        
         },
         error:(err)=>{
-          console.error('Signup Failed:', err);
+          //console.error('Signup Failed:', err);
           this.messageService.add({ severity: 'error', summary: 'Error', detail: 'Signup Failed' });
         }
       });

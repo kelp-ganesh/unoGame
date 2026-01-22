@@ -1,10 +1,9 @@
- 
-import { IsString, IsOptional, IsInt, Min ,IsEmail, IsNumber} from 'class-validator';
+import { IsString, Min, IsEmail, IsNumber } from 'class-validator';
 
 export class SignupDto {
   @IsString()
   name: string;
-    
+
   @IsString()
   @IsEmail()
   email: string;
@@ -14,5 +13,5 @@ export class SignupDto {
   password: string;
 
   @IsNumber()
-  avatarId:string;
+  avatarId: string;
 }

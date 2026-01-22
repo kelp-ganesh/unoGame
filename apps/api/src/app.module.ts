@@ -7,10 +7,14 @@ import { AuthModule } from './auth/auth.module';
 import { SocketModule } from './socket/socket.module';
 
 @Module({
- 
-  imports: [ ConfigModule.forRoot({
-      isGlobal: true, 
-    }),DatabaseModule, AuthModule, SocketModule],
+  imports: [
+    ConfigModule.forRoot({
+      isGlobal: true,
+    }),
+    DatabaseModule,
+    AuthModule,
+    SocketModule,
+  ],
   controllers: [AppController],
   providers: [AppService],
 })

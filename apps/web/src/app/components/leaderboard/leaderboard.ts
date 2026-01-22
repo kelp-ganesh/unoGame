@@ -8,7 +8,6 @@ import { Spinner } from '../spinner/spinner';
   selector: 'app-leaderboard',
   imports: [CommonModule,Spinner],
   templateUrl: './leaderboard.html',
-  styleUrl: './leaderboard.css',
 })
 export class Leaderboard {
   

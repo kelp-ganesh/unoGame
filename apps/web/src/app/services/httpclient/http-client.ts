@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { DestroyRef, inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import {SIGNUP_REQUEST_TYPE} from 'interfaces'
+import {SIGNIN_REQUEST_TYPE, SIGNIN_RESPONSE_TYPE, SIGNUP_REQUEST_TYPE, SIGNUP_RESPONSE_TYPE} from 'interfaces'
 import { environment } from '../../../environments/environment';
  
  
@@ -15,15 +15,16 @@ export class HttpService {
  
  private apiUrl = environment.apiUrl;
 
-  onSignup({name,email,password,avatarId}: {name:string,email:string,password:string,avatarId:string}): Observable<any>
+  onSignup({name,email,password,avatarId}: SIGNUP_REQUEST_TYPE): Observable<SIGNUP_RESPONSE_TYPE>
   {
-    return this.http.post(`${this.apiUrl}/auth/signup`,{name,email,password,avatarId});
+    return this.http.post<SIGNUP_RESPONSE_TYPE>(`${this.apiUrl}/auth/signup`,{name,email,password,avatarId});
   }
 
-  onSignin({email,password}: {email:string,password:string}): Observable<any>
+  onSignin({email,password}: SIGNIN_REQUEST_TYPE): Observable<SIGNIN_RESPONSE_TYPE>
   {
-    return this.http.post(`${this.apiUrl}/auth/login`,{email,password},{withCredentials:true});
+    return this.http.post<SIGNIN_RESPONSE_TYPE>(`${this.apiUrl}/auth/login`,{email,password},{withCredentials:true});
   }
 }
+
 
 

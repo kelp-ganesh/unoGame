@@ -8,7 +8,7 @@ bootstrapApplication(App, {
   ...appConfig,
   providers: [
     ...(appConfig.providers ?? []),
-    provideAnimations()  // Correct usage now
+    provideAnimations()  // Correct usage now for animation
   ]
 }).catch(err => console.error(err));
  

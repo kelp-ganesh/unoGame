@@ -1,21 +1,21 @@
  
 import type constTypes = require("./const.types")
 
-export type JOIN_ROOM ={
+export type IJOIN_ROOM ={
     
     room_id:string
 }
-export type CREATE_ROOM=
+export type ICREATE_ROOM=
 {
      
     room_name:string,
     max_size:number,
 }
-export type  START_GAME={
+export type  ISTART_GAME={
     
 }
 
-export type CHANGE_CONTEXT_COLOR={
+export type ICHANGE_CONTEXT_COLOR={
     color:constTypes.COLORS,
 }
  
@@ -28,7 +28,7 @@ export type opponent={
         isTurn:boolean,
         isUnoSaid:boolean
 }
-export type GAME_STATE={
+export type IGAME_STATE={
     roomName:string,
     playerName:string,
     direction:boolean,
@@ -44,4 +44,8 @@ export type GAME_STATE={
     isEnd:boolean
 }
 
+
+ 
+
+ 
 

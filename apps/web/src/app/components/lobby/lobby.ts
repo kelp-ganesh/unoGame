@@ -96,7 +96,7 @@ export class LobbyComponent {
   
   showCreateModal = signal(false);
   searchQuery = signal('');
-  joinedLobby=signal('');
+  joinedLobby=signal(false);
   username=signal("user")
   avatarId=signal('1');
 
@@ -115,9 +115,9 @@ export class LobbyComponent {
    
   }
 
-  createRoom(name: string, max: string, isPrivate: boolean) {
+  createRoom(name: string, max: string) {
      this.sokcetService.createRoom(name,+max);
-    this.joinedLobby.set('admin')
+    this.joinedLobby.set(true)
     this.toggleModal();
     
   }
@@ -125,7 +125,7 @@ export class LobbyComponent {
   joinRoom(id: string) {
     
     this.sokcetService.joinRoom(id);
-    this.joinedLobby.set(id);
+    this.joinedLobby.set(true);
      
   }
 }

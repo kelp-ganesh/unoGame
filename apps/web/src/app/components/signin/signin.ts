@@ -5,6 +5,8 @@ import { Router, RouterLink } from '@angular/router';
 import { HttpService } from '../../services/httpclient/http-client';
 import { MessageService } from 'primeng/api';
 import { Toast } from "primeng/toast";
+import { SIGNIN_RESPONSE_TYPE} from 'interfaces';
+
 
 @Component({
   selector: 'app-signup',
@@ -27,7 +29,7 @@ export class SigninComponent {
   });
 
 
-  // 3. Submit Action
+  // 2. Submit Action
   onSubmit() {
     if (this.signinForm.valid) {
       const payload = {
@@ -36,20 +38,26 @@ export class SigninComponent {
       };
       console.log('Registering User:', payload);
        this.authService.onSignin({email:payload.email!,password:payload.password!}).subscribe({
-        next:(res)=>{
-          console.log('Signin Successful:', res);
+        next:(res:SIGNIN_RESPONSE_TYPE)=>{
+          //console.log('Signin Successful:', res);
           // Store token in localStorage
-          if (res.access_token) {
+          if (res.status == true) {
             localStorage.setItem('authToken', res.access_token);
             console.log('Token stored in localStorage');
-          }
-          this.messageService.add({ severity: 'success', summary: 'Success', detail: 'Signin Successful' });
-          setTimeout(() => {
+           this.messageService.add({ severity: 'success', summary: 'Success', detail: 'Signin Successful' });
+            setTimeout(() => {
              this.routerLink.navigate(['/lobby']);
             }, 1500);
+          }
+          else
+          {
+            this.messageService.add({ severity: 'error', summary: 'Error', detail: res.error });
+        
+          }
+          
         },
         error:(err)=>{
-          console.error('Signin Failed:', err);
+          console.error('Signin Failed:', err.message);
           this.messageService.add({ severity: 'error', summary: 'Error', detail: 'Signin Failed' });
         }
       });

@@ -7,7 +7,6 @@ import { JwtModule } from '@nestjs/jwt';
 import { PassportModule } from '@nestjs/passport';
 import { DatabaseModule } from 'database';
 
-
 @Module({
   controllers: [AuthController],
   providers: [AuthService],

@@ -227,16 +227,7 @@ export class UnoGame {
               else
               {
                 this.cardSubmitted(card);
-                // return {
-                //   players:this.players,
-                //   currentPlayerIndex:this.currentPlayerIndex,
-                //   direction:this.direction,
-                //   drawPile:this.drawPile,
-                //   discardPile:this.discardPile,
-                //   activeContext:this.activeContext,
-                //   pendingAction:this.pendingAction,
-                //   allowchangeContextPlayerIndex:this.allowchangeContextPlayerIndex
-                // }
+                
            }
              
         }

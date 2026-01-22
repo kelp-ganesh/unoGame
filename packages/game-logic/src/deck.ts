@@ -1,4 +1,4 @@
-import type { COLORS } from "interfaces";
+import type { COLORS, VALUE } from "interfaces";
 import { Card } from "./card.js";
 
 class Deck {
@@ -10,7 +10,7 @@ class Deck {
 
     //adding 0 value coards
     for (let i = 0; i < 4; i++) {
-      const card = new Card(this.colors[i]!, 0, 0,this.colors[i]!+"00");
+      const card = new Card(this.colors[i]!, '0', 0,this.colors[i]!+"00");
       this.cards.push(card);
     }
 
@@ -19,7 +19,7 @@ class Deck {
     for (let i=1;i<=9;i++)
     {   
         for (let j = 0; j < 4; j++)
-             {
+             { 
         const card1 = new Card(this.colors[j]!, i, i,this.colors[j]!+i+"0");
         this.cards.push(card1);
 

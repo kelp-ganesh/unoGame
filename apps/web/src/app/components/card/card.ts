@@ -1,11 +1,10 @@
 import { Component, Input } from '@angular/core';
-import type { Card } from '../game/card.interface';
+import type { Card } from 'game-logic';
 
 @Component({
   selector: 'app-card',
   imports: [],
   templateUrl: './card.html',
-  styleUrl: './card.css',
 })
 export class CardCompnent {
  @Input({required:true}) card!:Card;
