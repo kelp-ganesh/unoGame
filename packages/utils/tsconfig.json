@@ -2,15 +2,14 @@
   // Visit https://aka.ms/tsconfig to read more about this file
   "compilerOptions": {
     // File Layout
-    
+    "rootDir": "./src",
     "outDir": "./dist",
-    "composite": true,
 
     // Environment Settings
     // See also https://aka.ms/tsconfig/module
     "module": "nodenext",
     "target": "esnext",
-    "types": [],
+     
     // For nodejs:
     // "lib": ["esnext"],
     // "types": ["node"],
@@ -23,7 +22,7 @@
 
     // Stricter Typechecking Options
     "noUncheckedIndexedAccess": true,
-  
+    "exactOptionalPropertyTypes": true,
 
     // Style Options
     // "noImplicitReturns": true,
@@ -34,19 +33,12 @@
     // "noPropertyAccessFromIndexSignature": true,
 
     // Recommended Options
+    "strict": true,
     
-    "jsx": "react-jsx",
     "verbatimModuleSyntax": true,
     "isolatedModules": true,
     "noUncheckedSideEffectImports": true,
     "moduleDetection": "force",
     "skipLibCheck": true,
-    "paths": {
-      "@repo/types":["../../packages/types/src/index.ts"]
-    }
-  },
-  "include": [
-    "src",
-    "../types/src"
-  ]
+  }
 }

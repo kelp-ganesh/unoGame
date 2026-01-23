@@ -1,10 +1,13 @@
 /* To learn more about Typescript configuration file: https://www.typescriptlang.org/docs/handbook/tsconfig-json.html. */
 /* To learn more about Angular compiler options: https://angular.dev/reference/configs/angular-compiler-options. */
 {
+  "extends": "@repo/typescript-config/base.json",
   "compileOnSave": false,
   "compilerOptions": {
-    "strict": true,
+    "rootDir": "./src",
+    "outDir": "./dist",
     "noImplicitOverride": true,
+
     "noPropertyAccessFromIndexSignature": true,
     "noImplicitReturns": true,
     "noFallthroughCasesInSwitch": true,
@@ -13,8 +16,7 @@
     "experimentalDecorators": true,
     "importHelpers": true,
     "target": "ES2022",
-    "module": "preserve",
-    "paths": ["../../packages/types/src/index.ts"]
+    "module": "nodenext"
   },
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,
@@ -30,6 +32,5 @@
     {
       "path": "./tsconfig.spec.json"
     }
-  ],
-  
+  ]
 }

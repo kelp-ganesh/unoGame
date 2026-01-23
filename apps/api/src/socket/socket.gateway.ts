@@ -11,20 +11,20 @@ import { Server } from 'socket.io';
 import { JwtService } from '@nestjs/jwt';
 import { Socket } from 'socket.io';
 import { UnoGame, Player, Waiting } from 'game-logic';
-import type { SUBMIT_CARD, DRAW_CARD } from 'game-logic';
+import type { SUBMIT_CARD, DRAW_CARD } from '@repo/utils';
 import type {
   IJOIN_ROOM,
   ICREATE_ROOM,
   ISTART_GAME,
   IGAME_STATE,
-  opponent,
+  OpponentType,
   ICHANGE_CONTEXT_COLOR,
-} from 'interfaces';
+} from '@repo/utils';
 
 import { PlayerModel } from 'database';
 import { InjectModel } from '@nestjs/sequelize';
 import { ConfigService } from '@nestjs/config';
-import { JWT_PAYLOAD } from 'interfaces';
+import { JWT_PAYLOAD } from '@repo/utils';
 
 interface IAuthenticatedSocket extends Socket {
   user: JWT_PAYLOAD;
@@ -54,9 +54,9 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
     );
 
     const res: IGAME_STATE[] = [];
-    const opponents: opponent[] = [];
+    const opponents: OpponentType[] = [];
     game?.players.forEach((player, index) => {
-      const opponent: opponent = {
+      const opponent: OpponentType = {
         id: player.Userid,
         name: player.Username,
         cardCount: player.Hand.length,
@@ -96,7 +96,7 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
     const ans: string[] = [];
     if (game) {
       for (let i = 0; i < game.players.length; i++) {
-        ans.push(game.players[i].socketId);
+        ans.push(game.players[i]!.socketId);
       }
     }
     return ans;
@@ -364,7 +364,7 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
             chnageContextColors: false,
             allowchangeContextPlayerIndex: false,
             topCard: {
-              ...gameState[index].topCard,
+              ...gameState[index]!.topCard,
               color: data.color,
             },
           };

@@ -1,7 +1,7 @@
 import { Component, Input, signal, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Card, Player } from 'game-logic';
-import { leaderboardDataType } from 'types';
+import { LeaderboardDataType } from '@repo/utils';
 import { Spinner } from '../spinner/spinner';
 
 @Component({
@@ -12,7 +12,7 @@ import { Spinner } from '../spinner/spinner';
 export class LeaderboardComponent implements OnInit {
   constructor() {}
   @Input({ required: true }) players!: Player[];
-  leaderboardData = signal<leaderboardDataType[]>([]);
+  leaderboardData = signal<LeaderboardDataType[]>([]);
   isLoading = signal<boolean>(false);
 
   ngOnInit() {

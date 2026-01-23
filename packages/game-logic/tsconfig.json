@@ -41,8 +41,6 @@
     "noUncheckedSideEffectImports": true,
     "moduleDetection": "force",
     "skipLibCheck": true,
-    "paths": {
-      "@repo/types":["../../packages/types/src/index.ts"]
-    }
+    
   }
 }

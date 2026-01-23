@@ -53,12 +53,12 @@ importers:
       '@repo/eslint-config':
         specifier: workspace:*
         version: link:../../packages/eslint-config
-      '@repo/types':
-        specifier: workspace:*
-        version: link:../../packages/types
       '@repo/typescript-config':
         specifier: workspace:*
         version: link:../../packages/typescript-config
+      '@repo/utils':
+        specifier: workspace:*
+        version: link:../../packages/utils
       bcrypt:
         specifier: ^6.0.0
         version: 6.0.0
@@ -71,9 +71,6 @@ importers:
       game-logic:
         specifier: workspace:*
         version: link:../../packages/game-logic
-      interfaces:
-        specifier: workspace:*
-        version: link:../../packages/interfaces
       passport:
         specifier: ^0.7.0
         version: 0.7.0
@@ -201,18 +198,18 @@ importers:
       '@repo/eslint-config':
         specifier: workspace:*
         version: link:../../packages/eslint-config
-      '@repo/types':
+      '@repo/typescript-config':
         specifier: workspace:*
-        version: link:../../packages/types
+        version: link:../../packages/typescript-config
+      '@repo/utils':
+        specifier: workspace:*
+        version: link:../../packages/utils
       express:
         specifier: ^5.1.0
         version: 5.2.1
       game-logic:
         specifier: workspace:*
         version: link:../../packages/game-logic
-      interfaces:
-        specifier: workspace:*
-        version: link:../../packages/interfaces
       ngx-socket-io:
         specifier: ^4.10.0
         version: 4.10.0(@angular/common@21.1.0(@angular/core@21.1.0(@angular/compiler@21.1.0)(rxjs@7.8.2)(zone.js@0.16.0))(rxjs@7.8.2))(@angular/core@21.1.0(@angular/compiler@21.1.0)(rxjs@7.8.2)(zone.js@0.16.0))(rxjs@7.8.2)
@@ -362,33 +359,20 @@ importers:
 
   packages/game-logic:
     dependencies:
-      '@repo/types':
+      '@repo/utils':
         specifier: workspace:*
-        version: link:../types
-      interfaces:
-        specifier: workspace:*
-        version: link:../interfaces
-      typescript:
-        specifier: ^5.9.3
-        version: 5.9.3
-
-  packages/interfaces:
-    dependencies:
-      '@repo/types':
-        specifier: workspace:*
-        version: link:../types
-    devDependencies:
-      typescript:
-        specifier: ^5.9.3
-        version: 5.9.3
-
-  packages/types:
-    devDependencies:
+        version: link:../utils
       typescript:
         specifier: ^5.9.3
         version: 5.9.3
 
   packages/typescript-config: {}
+
+  packages/utils:
+    devDependencies:
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
 
 packages:
 

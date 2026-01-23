@@ -2,7 +2,7 @@ import { Component, ElementRef, signal, ViewChild, OnInit } from '@angular/core'
 import { CommonModule } from '@angular/common';
 import { GameSocket } from '../../services/socket-client/game-socket';
 import { Subscription } from 'rxjs';
-import type { COLORS, opponent } from 'types';
+import type { CardType, COLORS, OpponentType, UnoGameType } from '@repo/utils';
 import { CardComponent } from '../card/card';
 import { LeaderboardComponent } from '../leaderboard/leaderboard';
 import { UnoGame } from 'game-logic';
@@ -63,8 +63,8 @@ export class GameRoomComponent implements OnInit {
 
   constructor(private socketService: GameSocket) {}
 
-  myHand = signal<Card[]>([]);
-  opponents = signal<opponent[]>([]);
+  myHand = signal<CardType[]>([]);
+  opponents = signal<OpponentType[]>([]);
 
   topCard = signal<Card>({ id: 'top', color: 'WILD', value: 'wild-draw-four', points: 8 });
   roomName = signal<string>('demo_room');
@@ -72,7 +72,7 @@ export class GameRoomComponent implements OnInit {
   playerName = signal<string>('Me');
   avatarId = signal<string>('2');
   isEnd = signal<boolean>(false);
-  gameResult = signal<UnoGame | undefined>(undefined);
+  gameResult = signal<UnoGameType | undefined>(undefined);
   playerId = signal<string>('');
 
   ngOnInit() {

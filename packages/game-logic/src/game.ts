@@ -1,8 +1,8 @@
-import type { COLORS } from "types";
+import type { COLORS } from "@repo/utils";
 import { Card } from "./card.js";
 import { Deck } from "./deck.js";
 import { Player } from "./player.js";
-import type { UnoGameType } from "types";
+import type { UnoGameType } from "@repo/utils";
 
 export class UnoGame implements UnoGameType{
   name:string

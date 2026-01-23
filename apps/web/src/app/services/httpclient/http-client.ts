@@ -6,7 +6,7 @@ import {
   SIGNIN_RESPONSE_TYPE,
   SIGNUP_REQUEST_TYPE,
   SIGNUP_RESPONSE_TYPE,
-} from 'interfaces';
+} from '@repo/utils';
 import { environment } from '../../../environments/environment';
 
 @Injectable({

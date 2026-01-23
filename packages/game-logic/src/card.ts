@@ -1,5 +1,4 @@
-import type { COLORS, VALUE } from 'types';
-import type { CardType } from 'types';
+import type { CardType,COLORS,VALUE } from '@repo/utils';
  
 
 export class Card implements CardType {

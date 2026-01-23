@@ -5,7 +5,7 @@ import { InjectModel } from '@nestjs/sequelize';
 import { PlayerModel } from 'database';
 import bcrypt from 'bcrypt';
 import { JwtService } from '@nestjs/jwt';
-import { JWT_PAYLOAD } from 'interfaces';
+import { JWT_PAYLOAD } from '@repo/utils';
 
 @Injectable()
 export class AuthService {

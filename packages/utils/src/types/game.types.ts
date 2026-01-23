@@ -46,7 +46,7 @@ export type WaitingType = {
   max_size: number;
 };
 
-export type opponent = {
+export type OpponentType = {
   id: string;
   name: string;
   cardCount: number;
@@ -55,7 +55,7 @@ export type opponent = {
   isUnoSaid: boolean;
 };
 
-export type leaderboardDataType = {
+export type LeaderboardDataType = {
   Userid: string;
   Username: string;
   socketId: string;

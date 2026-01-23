@@ -1,5 +1,5 @@
 import { Card, Player, UnoGame, Waiting } from 'game-logic';
-import { COLORS, opponent } from 'types';
+import { COLORS, OpponentType } from '@repo/utils';
 
 export interface ILOBBY_UPDATE {
   lobby: Waiting[];
@@ -25,7 +25,7 @@ export interface IGAME_STATE {
   isMyturn: boolean;
   activeContext: COLORS;
   myCards: Card;
-  opponents: opponent[];
+  opponents: OpponentType[];
   isUnoSaid: boolean;
   avatarId: string;
   isEnd: boolean;

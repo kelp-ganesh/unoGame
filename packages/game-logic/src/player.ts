@@ -1,4 +1,4 @@
-import type { PlayerType } from "types"
+import type { PlayerType } from "@repo/utils"
 import { Card } from "./card.js"
 
 export class Player implements PlayerType

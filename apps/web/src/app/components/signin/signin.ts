@@ -11,7 +11,7 @@ import { Router, RouterLink } from '@angular/router';
 import { HttpService } from '../../services/httpclient/http-client';
 import { MessageService } from 'primeng/api';
 import { Toast } from 'primeng/toast';
-import { SIGNIN_RESPONSE_TYPE } from 'interfaces';
+import { SIGNIN_RESPONSE_TYPE } from '@repo/utils';
 
 @Component({
   selector: 'app-signup',

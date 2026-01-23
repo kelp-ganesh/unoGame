@@ -4,7 +4,7 @@ import { SignupDto } from './dto/signup-dto';
 import { LoginDto } from './dto/login-dto';
 import type { Request, Response } from 'express';
 import { ACCESS_TOKEN_MAX_AGE } from '../../constants';
-import { SIGNUP_RESPONSE_TYPE, SIGNIN_RESPONSE_TYPE } from 'interfaces';
+import { SIGNUP_RESPONSE_TYPE, SIGNIN_RESPONSE_TYPE } from '@repo/utils';
 
 @Controller('api/auth')
 export class AuthController {

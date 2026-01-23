@@ -1,6 +1,6 @@
-import type { COLORS, VALUE } from "types";
+import type { COLORS, VALUE ,DeckType} from "@repo/utils";
 import { Card } from "./card.js";
-import type { DeckType } from "types";
+ 
 
 class Deck implements DeckType {
   cards: Card[] = [];
@@ -21,10 +21,10 @@ class Deck implements DeckType {
     {   
         for (let j = 0; j < 4; j++)
              { 
-        const card1 = new Card(this.colors[j]!, i, i,this.colors[j]!+i+"0");
+        const card1 = new Card(this.colors[j]!, String(i) as VALUE, i,this.colors[j]!+i+"0");
         this.cards.push(card1);
 
-        const card2 = new Card(this.colors[j]!, i, i,this.colors[j]!+i+"1");
+        const card2 = new Card(this.colors[j]!, String(i) as VALUE, i,this.colors[j]!+i+"1");
         this.cards.push(card2);
 
 

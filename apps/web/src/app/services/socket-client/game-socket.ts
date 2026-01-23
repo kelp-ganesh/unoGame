@@ -3,8 +3,8 @@ import { Socket } from 'ngx-socket-io';
 import { Observable } from 'rxjs';
 import { DOCUMENT } from '@angular/common';
 import { Router } from '@angular/router';
-import { IGAME_RESULT, ILOBBY_UPDATE, IROUTE_GAMEPAGE } from './socket.interface';
-import { IGAME_STATE } from 'interfaces';
+import { IGAME_RESULT, ILOBBY_UPDATE, IROUTE_GAMEPAGE } from '@repo/utils';
+import { IGAME_STATE } from '@repo/utils';
 import { Card } from 'game-logic';
 
 @Injectable({

@@ -12,7 +12,7 @@ import {
 import { RouterLink } from '@angular/router';
 import { HttpService } from '../../services/httpclient/http-client';
 import { Router } from '@angular/router';
-import { SIGNUP_RESPONSE_TYPE } from 'interfaces';
+import { SIGNUP_RESPONSE_TYPE } from '@repo/utils';
 
 @Component({
   selector: 'app-signup',

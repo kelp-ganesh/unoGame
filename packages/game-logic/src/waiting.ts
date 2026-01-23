@@ -1,4 +1,4 @@
-import type { WaitingType } from "types";
+import type { WaitingType } from "@repo/utils";
 import { UnoGame } from "./game.js";
 import type { Player } from "./player.js";
 
