@@ -1,1 +1,1 @@
-{"root":["./src/index.ts","./src/interface/http.interface.ts","./src/interface/index.ts","./src/interface/socket.interface.ts","./src/types/const.types.ts","./src/types/game.types.ts","./src/types/index.ts"],"version":"5.9.3"}
+{"root":["./src/index.ts","./src/interface/game.interface.ts","./src/interface/http.interface.ts","./src/interface/index.ts","./src/interface/socket.interface.ts","./src/types/const.types.ts","./src/types/index.ts"],"version":"5.9.3"}

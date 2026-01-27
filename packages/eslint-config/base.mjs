@@ -6,12 +6,7 @@ export const baseConfig = [
   js.configs.recommended,
   ...tseslint.configs.recommended,
   eslintConfigPrettier,
- {
-    ignores: [
-      'dist/',
-      'node_modules/',
-      '.angular/',
-      'eslint.config.mjs'
-    ]
-  }
+  {
+    ignores: ["dist/", "node_modules/", ".angular/", "eslint.config.mjs"],
+  },
 ];

@@ -1,0 +1,43 @@
+/* To learn more about Typescript configuration file: https://www.typescriptlang.org/docs/handbook/tsconfig-json.html. */
+/* To learn more about Angular compiler options: https://angular.dev/reference/configs/angular-compiler-options. */
+{
+  "extends": "@repo/typescript-config/base.json",
+  "compileOnSave": false,
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist",
+    "noImplicitOverride": true,
+    "baseUrl": "src",
+    "paths": {
+      "@repo/utils": ["../../packages/utils/src/index.ts"],
+      "database": ["../../packages/database/src/index.ts"],
+      "@repo/eslint-config": ["../../packages/eslint-config"],
+      "game-logic": ["../../packages/game-logic/src/index.ts"],
+      "@repo/typescript-config":["../../packages/typescript-config/src/index.ts"],
+      "*": ["*", "*.ts"]
+    },
+    "noPropertyAccessFromIndexSignature": true,
+
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "ES2022",
+    "module": "nodenext",
+    "moduleResolution": "nodenext"
+  },
+  "angularCompilerOptions": {
+    "enableI18nLegacyMessageIdFormat": false,
+    "strictInjectionParameters": true,
+    "strictInputAccessModifiers": true,
+    "strictTemplates": true
+  },
+  "files": [],
+  "references": [
+    {
+      "path": "./tsconfig.app.json"
+    }
+  ]
+}

@@ -1,288 +1,243 @@
-import type { COLORS } from "@repo/utils";
-import { Card } from "./card.js";
-import { Deck } from "./deck.js";
-import { Player } from "./player.js";
-import type { UnoGameType } from "@repo/utils";
+import { Color, PendingActonType, Value, type IPlayer, type IUnoGame } from '@repo/utils';
+import { Card } from './card.js';
+import { Deck } from './deck.js';
+import { Player } from './player.js';
 
-export class UnoGame implements UnoGameType{
-  name:string
-  id:string;
-  players: Player[] = [];
+export class UnoGame {
+  name: string;
+  id: string;
+  players: IPlayer[] = [];
   drawPile: Card[] = [];
   discardPile: Card[] = [];
   // from which the player teh game starts
   currentPlayerIndex: number = 0;
   direction: 1 | -1 = 1;
-  activeContext: COLORS = 'RED';
-  pendingAction: { Type: "drawTwo" | "none" | "skip"; count: number };
+  activeContext: Color;
+  pendingAction: { pendingActionType: PendingActonType; count: number };
 
   //drawn card in the turn which should be equed to false after each turn
-  cardDrawn:boolean=false;
-  drawnCard:Card|undefined;
+  cardDrawn: boolean = false;
+  drawnCard: Card | undefined;
 
-  allowchangeContextPlayerIndex:number=-1;
-  isEnd:boolean=false;
+  allowChangeContextPlayerIndex: number = -1;
+  isEnd: boolean = false;
 
+  constructor(players: IPlayer[], name: string) {
+    //in future should be replaced by extenal lib that creates random numbers
+    this.id = players[0]!.userId;
+    this.players = players;
+    this.direction = 1;
+    this.pendingAction = { pendingActionType: PendingActonType.none, count: 0 };
+    this.name = name;
 
-    constructor(players:Player[],name:string)
-    {   
-        //in future should be replaced by extenal lib that creates random numbers
-        this.id=players[0]!.Userid;
-        this.players=players;
-        this.direction=1;
-        this.pendingAction={Type:"none",count:0};
-        this.name=name;
+    //deck init
+    const deck = new Deck();
+    const cards = deck.shuffle();
 
-         //deck init
-          const deck=new Deck();
-          const cards=deck.shuffle();
+    for (let i = 0; i < players.length; i++) {
+      players[i]!.myCards = cards.slice(7 * i, 7 * (i + 1));
+      players[i]!.index = i;
+    }
 
+    let lastCardIndex: number = players.length * 7;
 
-          for(let i=0;i<players.length;i++)
-          {
-            players[i]!.Hand=cards.slice(7*i,7*(i+1));
-            players[i]!.index=i;
+    this.discardPile.push(cards[lastCardIndex]!);
+    this.activeContext = this.discardPile[0]!.color;
+    this.drawPile = cards.slice(lastCardIndex + 1, cards.length);
+  }
+
+  show() {
+    console.log('discard pile', this.discardPile);
+    console.log('draw pile', this.drawPile);
+    for (let i = 0; i < this.players.length; i++) {
+      console.log('player ' + i + ' myCards:', this.players[i]!.myCards);
+    }
+  }
+
+  timeExceeded() {
+    this.cardDrawn = false;
+    if (this.pendingAction.pendingActionType === PendingActonType.drawTwo) {
+      for (let i = 0; i < this.pendingAction.count; i++) {
+        this.players[this.currentPlayerIndex]!.myCards.push(this.drawPile.pop()!);
+      }
+      this.activeContext = this.discardPile[0]!.color;
+    }
+    this.pendingAction = { pendingActionType: PendingActonType.none, count: 0 };
+
+    this.currentPlayerIndex =
+      (((this.currentPlayerIndex + this.direction) % this.players.length) + this.players.length) %
+      this.players.length;
+  }
+
+  isValidMatch(card1: Card, card2: Card) {
+    if (
+      (this.pendingAction.pendingActionType === PendingActonType.drawTwo &&
+        card1.value === Value.drawTwo) ||
+      card1.color === this.activeContext ||
+      card1.value === card2.value ||
+      card1.color === 'WILD'
+    ) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+
+  getFromDrawPile(player: Player) {
+    if (player.index === this.currentPlayerIndex && !this.cardDrawn) {
+      const card = this.drawPile.pop();
+      //pushing drawn card to players myCards card
+      player.myCards.push(card!);
+      this.drawnCard = card;
+      this.cardDrawn = true;
+      player.isUnoSaid = false;
+    } else {
+      return 'Not Valid Move';
+    }
+  }
+
+  cardSubmitted(card: Card) {
+    if (card.value === Value.skip) {
+      //currentINdex+=2;
+      this.currentPlayerIndex =
+        (((this.currentPlayerIndex + this.direction * 2) % this.players.length) +
+          this.players.length) %
+        this.players.length;
+      this.activeContext = card.color;
+      this.discardPile.unshift(card);
+      return 'skip';
+    } else if (card.value === Value.reverse) {
+      //dir=dir*-1;
+      this.direction = (this.direction * -1) as 1 | -1;
+      this.currentPlayerIndex =
+        (((this.currentPlayerIndex + this.direction) % this.players.length) + this.players.length) %
+        this.players.length;
+      this.discardPile.unshift(card);
+      this.activeContext = card.color;
+      return 'reverse';
+    } else if (card.value === Value.drawTwo) {
+      if (this.discardPile[0]?.value == Value.drawTwo) {
+        const initialCount = this.pendingAction.count;
+        this.pendingAction = {
+          pendingActionType: PendingActonType.drawTwo,
+          count: initialCount + 2,
+        };
+      } else {
+        this.pendingAction = { pendingActionType: PendingActonType.drawTwo, count: 2 };
+      }
+
+      this.currentPlayerIndex =
+        (((this.currentPlayerIndex + this.direction) % this.players.length) + this.players.length) %
+        this.players.length;
+      //so no one can sub card on previos active context
+      this.activeContext = Color.wild;
+      this.discardPile.unshift(card);
+
+      return 'draw-two';
+    } else if (card.value === Value.wild) {
+      //set active context to chosen color
+      this.discardPile.unshift(card);
+      this.pendingAction = { pendingActionType: PendingActonType.none, count: 0 };
+      this.allowChangeContextPlayerIndex = this.currentPlayerIndex;
+      //this.currentPlayerIndex=(this.currentPlayerIndex+1*this.direction)%this.players.length;
+      return 'wild';
+    } else if (card.value === Value.wildDrawFour) {
+      //set active context to chosen color
+      this.allowChangeContextPlayerIndex = this.currentPlayerIndex;
+      this.discardPile.unshift(card);
+      this.pendingAction = { pendingActionType: PendingActonType.drawTwo, count: 4 };
+
+      return 'wild-draw-four';
+    }
+  }
+
+  changeActiveContext(color: Color, player: Player) {
+    if (
+      (player.index === this.currentPlayerIndex && this.discardPile[0]!.value === Value.wild) ||
+      this.discardPile[0]!.value === Value.wildDrawFour
+    ) {
+      this.activeContext = color;
+      this.allowChangeContextPlayerIndex = -1;
+      this.discardPile[0]!.color = color;
+    }
+    if (this.pendingAction.pendingActionType == PendingActonType.none) {
+      this.currentPlayerIndex =
+        (((this.currentPlayerIndex + this.direction) % this.players.length) + this.players.length) %
+        this.players.length;
+    }
+    if (this.pendingAction.pendingActionType === PendingActonType.drawTwo) {
+      this.currentPlayerIndex =
+        (((this.currentPlayerIndex + this.direction) % this.players.length) + this.players.length) %
+        this.players.length;
+      this.players[this.currentPlayerIndex]!.myCards.push(this.drawPile.pop()!);
+      this.players[this.currentPlayerIndex]!.myCards.push(this.drawPile.pop()!);
+      this.players[this.currentPlayerIndex]!.myCards.push(this.drawPile.pop()!);
+      this.players[this.currentPlayerIndex]!.myCards.push(this.drawPile.pop()!);
+      this.currentPlayerIndex =
+        (((this.currentPlayerIndex + this.direction) % this.players.length) + this.players.length) %
+        this.players.length;
+      this.pendingAction = { pendingActionType: PendingActonType.none, count: 0 };
+    }
+  }
+
+  submitToDiscarded(card: Card, player: Player) {
+    this.cardDrawn = false;
+    if (player.index === this.currentPlayerIndex) {
+      if ((this.cardDrawn && card === this.drawnCard) || !this.cardDrawn) {
+        if (this.isValidMatch(card, this.discardPile[0]!)) {
+          player.myCards = player.myCards.filter((c) => c.id != card.id);
+          if (player.myCards.length == 0) {
+            this.isEnd = true;
           }
-
-          let lastCardIndex:number=players.length*7;
-
-          this.discardPile.push(cards[lastCardIndex]!);
-          this.activeContext=this.discardPile[0]!.color;
-          this.drawPile=cards.slice(lastCardIndex+1,cards.length);
-
-    }
-
-    show()
-    {
-        console.log("discard pile",this.discardPile);
-        console.log("draw pile",this.drawPile);
-        for(let i=0;i<this.players.length;i++)
-        {
-            console.log("player "+i+" hand:",this.players[i]!.Hand);
-        }
-
-    }
-
-    timeExceeded()
-    {  
-      this.cardDrawn=false;
-       if(this.pendingAction.Type === "drawTwo")
-              {
-                for(let i=0;i<this.pendingAction.count;i++)
-                {
-                  this.players[this.currentPlayerIndex]!.Hand.push(this.drawPile.pop()!);
-                }
-                 this.activeContext=this.discardPile[0]!.color;
-              }
-        this.pendingAction={Type:"none",count:0};
-       
-        this.currentPlayerIndex=(((this.currentPlayerIndex+this.direction)%this.players.length)+this.players.length)%this.players.length;
-    }
-
-    isValidMatch(card1:Card,card2:Card)
-    { 
-      if( (this.pendingAction.Type==='drawTwo' && card1.value==='draw-two') ||  card1.color === this.activeContext || card1.value === card2.value || card1.color === 'WILD')
-      {
-        return true;
-      }
-      else
-      {
-        return false;
-      }
-    }
-
-    getFromDrawPile(player:Player)
-    {
-      if(player.index === this.currentPlayerIndex && !this.cardDrawn )
-      {
-        const card= this.drawPile.pop();
-       //pushing drawn card to players hand card
-        player.Hand.push(card!);
-        this.drawnCard=card;
-        this.cardDrawn=true;
-        player.isUnoSaid=false;
-      }
-      else
-      {
-        return "Not Valid Move";
-      }
-    }
-    
-    cardSubmitted(card:Card)
-    { 
-        if(card.value === "skip")
-        {
-          //currentINdex+=2;
-          this.currentPlayerIndex=(((this.currentPlayerIndex+(this.direction*2))%this.players.length)+this.players.length)%this.players.length;
-          this.activeContext=card.color;
-          this.discardPile.unshift(card);
-          return "skip";
-        }
-        else if(card.value === "reverse" )
-        {
-           //dir=dir*-1;
-            this.direction=this.direction*-1 as 1 | -1;
-            this.currentPlayerIndex=(((this.currentPlayerIndex+this.direction)%this.players.length)+this.players.length)%this.players.length;
+          if (
+            card.value !== Value.skip &&
+            card.value !== Value.reverse &&
+            card.value !== Value.drawTwo &&
+            card.value !== Value.wild &&
+            card.value !== Value.wildDrawFour
+          ) {
+            this.activeContext = card.color;
             this.discardPile.unshift(card);
-            this.activeContext=card.color;
-            return "reverse";
-        }
-        else if(card.value === "draw-two" )
-        { 
-          if(this.discardPile[0]?.value=="draw-two")
-          {
-             const initialCount=this.pendingAction.count;
-             this.pendingAction={Type:"drawTwo",count:initialCount+2};;
-
+            this.cardDrawn = false;
+            this.drawnCard = undefined;
+            this.currentPlayerIndex =
+              (((this.currentPlayerIndex + this.direction) % this.players.length) +
+                this.players.length) %
+              this.players.length;
+          } else {
+            this.cardSubmitted(card);
           }
-          else
-          {
-             this.pendingAction={Type:"drawTwo",count:2};
-          }
-         
-          this.currentPlayerIndex=(((this.currentPlayerIndex+this.direction)%this.players.length)+this.players.length)%this.players.length;
-          //so no one can sub card on previos active context
-          this.activeContext='WILD';
-          this.discardPile.unshift(card);
-         
-
-          return "draw-two";
         }
-        else if(card.value === "wild" )
-        {
-          //set active context to chosen color
-          this.discardPile.unshift(card);
-          this.pendingAction={Type:"none",count:0};
-          this.allowchangeContextPlayerIndex=this.currentPlayerIndex;
-          //this.currentPlayerIndex=(this.currentPlayerIndex+1*this.direction)%this.players.length;
-          return "wild";
-        }
-        else if(card.value=== "wild-draw-four")
-        {
-          //set active context to chosen color
-          this.allowchangeContextPlayerIndex=this.currentPlayerIndex;
-          this.discardPile.unshift(card);
-          this.pendingAction={Type:"drawTwo",count:4};
-
-           
-         
-          return "wild-draw-four";
-        }
-        
+      } else {
+        return 'Not Valid Move';
+      }
     }
+  }
 
-    changeActiveContext(color:COLORS ,player:Player)
-    {
-      if(player.index === this.currentPlayerIndex && this.discardPile[0]!.value === "wild" || this.discardPile[0]!.value === "wild-draw-four")
-      {
-        this.activeContext=color;
-        this.allowchangeContextPlayerIndex=-1;
+  checkPendingAction() {
+    if (this.pendingAction.pendingActionType === PendingActonType.drawTwo) {
+      for (let i = 0; i < this.pendingAction.count; i++) {
+        this.players[this.currentPlayerIndex]!.myCards.push(this.drawPile.pop()!);
       }
-      if(this.pendingAction.Type == "none")
-      { 
-        this.currentPlayerIndex=(((this.currentPlayerIndex+this.direction)%this.players.length)+this.players.length)%this.players.length;
-      }
-      if(this.pendingAction.Type === "drawTwo")
-      {   
-           
-          this.currentPlayerIndex=(((this.currentPlayerIndex+this.direction)%this.players.length)+this.players.length)%this.players.length;
-          this.players[this.currentPlayerIndex]!.Hand.push(this.drawPile.pop()!);
-          this.players[this.currentPlayerIndex]!.Hand.push(this.drawPile.pop()!);
-          this.players[this.currentPlayerIndex]!.Hand.push(this.drawPile.pop()!);
-          this.players[this.currentPlayerIndex]!.Hand.push(this.drawPile.pop()!);
-          this.currentPlayerIndex=(((this.currentPlayerIndex+this.direction)%this.players.length)+this.players.length)%this.players.length;
-          this.pendingAction={Type:"none",count:0};
-
-      }
-
+      this.pendingAction = { pendingActionType: PendingActonType.none, count: 0 };
     }
+  }
+  onChallenge() {
+    this.players.forEach((player) => {
+      if (player.myCards.length == 1 && !player.isUnoSaid) {
+        let card = this.drawPile.pop();
 
+        player.myCards.push(card!);
+        card = this.drawPile.pop();
 
-    submitToDiscarded(card:Card,player:Player)
-    {  this.cardDrawn=false;
-      if(player.index === this.currentPlayerIndex)
-      {    
-        if(this.cardDrawn && card===this.drawnCard || !this.cardDrawn)
-        { 
-            
-            if(this.isValidMatch(card,this.discardPile[0]!))
-            
-            {  
+        player.myCards.push(card!);
+      }
+    });
+  }
 
-              player.Hand=player.Hand.filter((c)=>c.id !=card.id );
-              if(player.Hand.length == 0)
-              {
-                this.isEnd=true;
-              }
-              //console.log(player.Hand);
-               
-
-              if(card.value !=="skip" && card.value !=="reverse" && card.value !=="draw-two" && card.value !=="wild" && card.value !=="wild-draw-four")
-              {
-                this.activeContext=card.color;
-                this.discardPile.unshift(card);
-                this.cardDrawn=false;
-                this.drawnCard=undefined;
-                this.currentPlayerIndex=(((this.currentPlayerIndex+this.direction)%this.players.length)+this.players.length)%this.players.length;
-              }
-              else
-              {
-                this.cardSubmitted(card);
-                
-           }
-             
-        }
-            
+  onUno(player: Player) {
+    if (player.index == this.currentPlayerIndex && !player.isUnoSaid) {
+      player.isUnoSaid = true;
     }
-    else
-    {
-      return "Not Valid Move";
-    }
-    }
-        
-      }
-
-      checkPendingAction()
-      {
-        if(this.pendingAction.Type === "drawTwo")
-        {
-          for(let i=0;i<this.pendingAction.count;i++)
-          {
-             this.players[this.currentPlayerIndex]!.Hand.push(this.drawPile.pop()!);
-          }
-           this.pendingAction={Type:"none",count:0};
-        }
-        
-      }
-      onChallenge()
-      {
-        this.players.forEach((player)=>
-        {
-          if(player.Hand.length == 1 && !player.isUnoSaid)
-          {
-             let card= this.drawPile.pop();
-              console.log("poped for pently card:",card);
-              player.Hand.push(card!);
-              card= this.drawPile.pop();
-              console.log("poped for pently card:",card);
-              player.Hand.push(card!);
-              
-          }
-        })
-      }
-
-      onUno(player:Player)
-      {
-        if(player.index == this.currentPlayerIndex && !player.isUnoSaid)
-        {
-          player.isUnoSaid=true;
-        }
-      }
+  }
 }
-
-
-
-
-
-
- 

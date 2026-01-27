@@ -18,9 +18,11 @@ coverage
 
 # Turbo
 .turbo
+.npmrc
 
 # Vercel
 .vercel
+.vscode
 
 # Build Outputs
 .next/

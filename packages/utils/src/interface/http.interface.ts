@@ -1,31 +1,27 @@
-export type SIGNUP_REQUEST_TYPE = {
+export interface ISignUpRequest {
   name: string;
   email: string;
   password: string;
   avatarId: string;
-};
+}
 
- 
+export interface ISignInRequest {
+  email: string;
+  password: string;
+}
 
-export type SIGNIN_REQUEST_TYPE = { email: string; password: string };
-
-export type SIGNUP_RESPONSE_TYPE = {
+export interface ISignUpResponse {
   status: boolean;
   desc: string;
-};
+}
 
-type SIGNIN_SUCCESS_RESPONSE = {
+export interface ISigninResponse {
   status: boolean;
   access_token: string;
-};
-type SIGN_FAILURE_RESPONSE = {
-  status: boolean;
-  error: string;
-};
+  msg: string;
+}
 
-export type JWT_PAYLOAD = {
+export interface IJwtPayload {
   userId: string;
   email: string;
-};
-export type SIGNIN_RESPONSE_TYPE = SIGNIN_SUCCESS_RESPONSE &
-  SIGN_FAILURE_RESPONSE;
+}

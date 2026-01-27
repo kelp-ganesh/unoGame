@@ -1,18 +1,15 @@
-import type { CardType,COLORS,VALUE } from '@repo/utils';
- 
+import type { ICard, Color, Value } from "@repo/utils";
 
-export class Card implements CardType {
+export class Card{
   id: string;
-  color: COLORS;
-  value: VALUE;
+  color: Color;
+  value: Value;
   points: number;
 
-  constructor(color: COLORS, value: VALUE, points: number,id:string) {
+  constructor(color: Color, value: Value, points: number, id: string) {
     this.color = color;
     this.value = value;
     this.points = points;
-    this.id=id;
-    
+    this.id = id;
   }
 }
-

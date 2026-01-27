@@ -1,44 +1,32 @@
-import type { WaitingType } from "@repo/utils";
+import type { IWaitingRoom } from "@repo/utils";
 import { UnoGame } from "./game.js";
 import type { Player } from "./player.js";
 
-export class Waiting implements WaitingType
-{
+export class Waiting {
+  id: string;
+  name: string;
+  players: Player[];
+  maxSize: number;
 
+  constructor(socket: string, name: string, creator: Player, maxSize: number) {
+    this.id = socket;
+    this.name = name;
+    creator.isReady = true;
+    this.players = [creator];
+    this.maxSize = maxSize;
+  }
 
-    id:string;
-    name:string;
-    players:Player[];
-    max_size:number;
+  join_room(player: Player) {
+    player.isReady = true;
+    this.players.push(player);
+  }
 
-
-    constructor(socket:string,name:string,creator:Player,maxsize:number)
-    {
-        this.id=socket;
-        this.name=name;
-        creator.isReady=true;
-        this.players=[creator];
-        this.max_size=maxsize
-
+  //just for check as actual room is made on gateway
+  close_room(socket: string) {
+    if (socket === this.id) {
+      return true;
+    } else {
+      return false;
     }
-
-    join_room(player:Player)
-    {   player.isReady=true;
-        this.players.push(player);
-    }
-    
-
-    //just for check as actual room is made on gateway
-    close_room(socket:string)
-    {
-        if(socket === this.id)
-        {
-            return true;
-        }
-        else
-        {
-            return false;
-        }
-    }
-
+  }
 }
